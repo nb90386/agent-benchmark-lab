@@ -1,0 +1,27 @@
+{
+  "name": "agent-benchmark-lab",
+  "version": "1.0.0",
+  "description": "Run and compare AI agents on structured tasks with scoring and visualization",
+  "scripts": {
+    "dev": "python3 -m uvicorn app.main:app --reload --port 3000",
+    "build": "npm run build:frontend",
+    "build:frontend": "mkdir -p dist && cp -r static/* dist/ 2>/dev/null; cp app/index.html dist/ 2>/dev/null || true",
+    "test": "python3 -m pytest tests/ -v",
+    "lint": "python3 -m pyflakes app/ || true",
+    "db:init": "python3 -c \"from lib.database import init_db; init_db()\"",
+    "db:seed": "python3 scripts/seed.py"
+  },
+  "dependencies": {
+    "fastapi": "^0.115.0",
+    "uvicorn": "^0.34.0",
+    "sqlalchemy": "^2.0.36",
+    "pydantic": "^2.10.0",
+    "python-multipart": "^0.0.18",
+    "jinja2": "^3.1.4"
+  },
+  "devDependencies": {
+    "pytest": "^8.3.0",
+    "httpx": "^0.28.0",
+    "playwright": "^1.48.0"
+  }
+}
